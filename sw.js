@@ -1,0 +1,4 @@
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',event=>{let d={};try{d=event.data?.json()||{}}catch{}event.waitUntil(self.registration.showNotification(typeof d.title==='string'?d.title:'TradeBoard',{body:typeof d.body==='string'?d.body:'התקבלה התראת מסחר חדשה.',tag:typeof d.tag==='string'?d.tag:'tradeboard',icon:'./icon-192.png',badge:'./icon-192.png',data:{url:self.registration.scope}}));});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const scope=self.registration.scope;for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true})){if(c.url.startsWith(scope)&&'focus' in c){await c.focus();return;}}await self.clients.openWindow(scope);})());});
